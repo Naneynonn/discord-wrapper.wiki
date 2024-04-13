@@ -20,3 +20,22 @@ $guild = $api->guild->getGuild(guild_id: '763291052341461022', params: ['with_co
 echo $guild['name'];
 // or
 var_dump($guild);
+```
+
+## Cache
+All GET requests are automatically cached for 10 minutes. If you need to disable this parameter, add `cache_ttl: NULL` to your request. You, also, can increase the cache time in seconds.
+Example: 
+```php
+$api->guild->getGuild(guild_id: 'guild_id', params: ['with_counts' => true], cache_ttl: null);
+```
+
+## Proxy
+Add this parameter to the config:
+```php
+$config = [
+  'proxy' => [
+    'http'  => 'http://localhost:8125', // Use this proxy with "http"
+    'https' => 'http://localhost:9124', // Use this proxy with "https",
+    'no' => ['.mit.edu', 'foo.com']    // Don't use a proxy with these
+    ]
+];``
