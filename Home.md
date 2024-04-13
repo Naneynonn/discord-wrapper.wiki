@@ -39,3 +39,6 @@ $config = [
     'no' => ['.mit.edu', 'foo.com']    // Don't use a proxy with these
     ]
 ];``
+
+## How to use
+This wrapper almost completely copies the data from the original Discord API. All additional information can be found in the Discord documentation. The exception is the name of the resources. Application is shortened to Apps, and some sections are merged into a shorter one, such as Guild.
