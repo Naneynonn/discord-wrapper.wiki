@@ -1,7 +1,7 @@
 Discord Wrapper is an easy to use cacheable PHP wrapper.
 
 Example of use:
-```
+```php
 <?php
 
 require 'vendor/autoload.php';
