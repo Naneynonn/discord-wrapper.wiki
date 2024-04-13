@@ -40,5 +40,58 @@ $config = [
     ]
 ];``
 
+## Custon api request
+
+`Just plug in the data from the API: https://discord.com/developers/docs/intro`
+
+```php
+use Naneynonn\Enums\RequestTypes;
+
+$api->request(
+  method: RequestTypes::GET,
+  endpoint: '/guilds/{guild.id}',
+  options: [
+    // API parameters
+    'params' => [
+      'guild.id' => 'guild_id' // or just paste it into the endpoint
+    ],
+    // For GET requests with additional parameters
+    'query' => [
+      'foo' => 'bar'
+    ],
+    // For POST requests with parameters
+    'json' => [
+      'foo' => 'bar'
+    ],
+    // Reason field
+    'reason' => ''
+  ]
+  // If you don't want to use the cache, set it to Null
+  // ... in seconds
+  cache_ttl: 600
+);
+
+## Config
+
+```php
+$config = [
+  // Default conf
+  'bot' => [
+    'token' => '',
+  ],
+
+  // If this is true, it will wait until the rate limit is reached and the code will be executed again. False will throw an error and stop.
+  'retry' => true
+
+  // If you need proxies
+  'proxy' => [
+    'http'  => 'http://localhost:8125', // Use this proxy with "http"
+    'https' => 'http://localhost:9124', // Use this proxy with "https",
+    'no' => ['.mit.edu', 'foo.com']    // Don't use a proxy with these
+    ]
+];
+```
+
+
 ## How to use
 This wrapper almost completely copies the data from the original Discord API. All additional information can be found in the Discord documentation. The exception is the name of the resources. Application is shortened to Apps, and some sections are merged into a shorter one, such as Guild.
