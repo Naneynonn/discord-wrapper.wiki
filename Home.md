@@ -41,7 +41,7 @@ $config = [
 ];
 ```
 
-## Custon api request
+## Custom API request
 
 `Just plug in the data from the API: https://discord.com/developers/docs/intro`
 
