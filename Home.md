@@ -71,6 +71,7 @@ $api->request(
   // ... in seconds
   cache_ttl: 600
 );
+```
 
 ## Config
 
