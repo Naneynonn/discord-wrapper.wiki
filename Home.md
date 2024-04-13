@@ -38,7 +38,8 @@ $config = [
     'https' => 'http://localhost:9124', // Use this proxy with "https",
     'no' => ['.mit.edu', 'foo.com']    // Don't use a proxy with these
     ]
-];``
+];
+```
 
 ## Custon api request
 
