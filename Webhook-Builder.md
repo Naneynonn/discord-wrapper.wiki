@@ -5,6 +5,7 @@ Standalone webhook client for sending messages via Discord webhooks.
 ---
 
 ### Quick Start
+### Send a text message with embed
 
 ```php
 use Naneynonn\Webhook\WebhookClient;
@@ -31,7 +32,11 @@ $webhook->send(
 
 ---
 
-### Components V2
+### Send a Components V2 message
+
+> **Note:** When using `componentsV2()`, `content` and `embeds` are disabled — all content goes inside components.
+
+> **Note:** Non-application webhooks cannot send interactive buttons (with `custom_id`). Use `Button::link()` instead.
 
 ```php
 use Naneynonn\Webhook\WebhookClient;
@@ -67,7 +72,9 @@ $webhook->send(
 
 ---
 
-### Attachments
+### Send with file attachments
+
+Use `attachment://filename` in components to reference uploaded files.
 
 ```php
 use Naneynonn\Webhook\WebhookClient;
